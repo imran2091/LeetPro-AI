@@ -81,14 +81,16 @@ const login = async (req,res)=>{
 const logout = async(req,res)=>{
 
     try{
+            //.  Token validate -> in middleware we can validate this token
+           //    Token add kar dung Redis ke blockList
+          //     Cookies ko clear kar dena.....
         const {token} = req.cookies;
         const payload = jwt.decode(token);
 
 
         await redisClient.set(`token:${token}`,'Blocked');
         await redisClient.expireAt(`token:${token}`,payload.exp);
-    //    Token add kar dung Redis ke blockList
-    //    Cookies ko clear kar dena.....
+   
 
     res.cookie("token",null,{expires: new Date(Date.now())});
     res.send("Logged Out Succesfully");
