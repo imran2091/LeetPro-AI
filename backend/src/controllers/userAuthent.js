@@ -90,6 +90,8 @@ const logout = async(req,res)=>{
 
         await redisClient.set(`token:${token}`,'Blocked');
         await redisClient.expireAt(`token:${token}`,payload.exp);
+        let blockedToken = await redisClient.get(`token:${token}`);
+        console.log("Hi :", blockedToken);
    
 
     res.cookie("token",null,{expires: new Date(Date.now())});
